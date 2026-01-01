@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CTX | DRAFT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex items-center justify-center bg-black bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+
+    <a href="index.html" class="absolute top-8 left-8 flex items-center gap-2 group cursor-pointer z-50 decoration-0">
+        <div class="h-8 w-2 bg-red-600 skew-x-[-15deg] group-hover:bg-white transition"></div>
+        <h1 class="text-2xl font-heading font-bold italic text-white tracking-wide">CTX<span class="text-red-600 group-hover:text-white transition">.PRO</span></h1>
+    </a>
+
+    <div class="w-full max-w-lg bg-[#0f0f0f] border-t-4 border-red-600 p-12 shadow-2xl relative">
+        <div class="absolute top-0 right-0 p-4"><div class="graphic-cross red"></div></div>
+
+        <h2 class="text-5xl font-heading text-white mb-2">ROOKIE DRAFT</h2>
+        <p class="text-gray-500 mb-10 uppercase text-sm tracking-widest">Initialize your trading career</p>
+
+        <form onsubmit="handleSignup(event)" class="space-y-4">
+            <input type="email" class="input-heavy" placeholder="EMAIL ADDRESS">
+            <input type="text" id="new-username" class="input-heavy" placeholder="CHOOSE TRADER ID">
+            <input type="password" class="input-heavy" placeholder="SET PASSWORD">
+            <button type="submit" class="btn-tournament w-full mt-6" style="background-color: #FF003C !important; color: white !important;">
+                <span>SIGN CONTRACT</span>
+            </button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <a href="login.html" class="text-sm font-bold text-gray-500 hover:text-white transition">ALREADY SIGNED? <span class="text-red-600">LOGIN</span></a>
+        </div>
+    </div>
+
+    <script>
+        function handleSignup(e) {
+            e.preventDefault();
+            localStorage.setItem('ctx_user', document.getElementById('new-username').value);
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

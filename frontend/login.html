@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CTX | ACCESS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex items-center justify-center bg-black bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+
+    <a href="index.html" class="absolute top-8 left-8 flex items-center gap-2 group cursor-pointer z-50 decoration-0">
+        <div class="h-8 w-2 bg-red-600 skew-x-[-15deg] group-hover:bg-white transition"></div>
+        <h1 class="text-2xl font-heading font-bold italic text-white tracking-wide">CTX<span class="text-red-600 group-hover:text-white transition">.PRO</span></h1>
+    </a>
+
+    <div class="w-full max-w-4xl grid md:grid-cols-2 shadow-[20px_20px_0px_rgba(20,20,20,1)] border border-gray-800">
+        <div class="bg-red-600 p-12 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20 skew-x-12 transform scale-150"></div>
+            <h1 class="text-7xl font-heading text-white relative z-10">GAME<br>DAY</h1>
+            <div class="graphic-cross bg-white relative z-10"></div>
+        </div>
+
+        <div class="bg-[#0f0f0f] p-12">
+            <h2 class="text-4xl font-heading text-white mb-2">IDENTIFICATION</h2>
+            <p class="text-gray-500 mb-8 uppercase text-sm tracking-widest">Secure Terminal Access</p>
+
+            <form onsubmit="handleLogin(event)" class="space-y-6">
+                <div>
+                    <label class="text-red-600 font-bold uppercase text-xs tracking-widest block mb-2">Trader ID</label>
+                    <input type="text" id="username" class="input-heavy" placeholder="ENTER ID">
+                </div>
+                <div>
+                    <label class="text-red-600 font-bold uppercase text-xs tracking-widest block mb-2">Password</label>
+                    <input type="password" class="input-heavy" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-tournament w-full mt-4" style="background-color: #FF003C !important; color: white !important;">
+                    <span>ENTER MARKET</span>
+                </button>
+            </form>
+
+            <div class="mt-8 text-center border-t border-gray-800 pt-6">
+                <a href="signup.html" class="text-sm font-bold text-gray-500 hover:text-white transition">NO ACCOUNT? <span class="text-red-600">DRAFT HERE</span></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            if(user) { localStorage.setItem('ctx_user', user); window.location.href = 'dashboard.html'; }
+        }
+    </script>
+</body>
+</html>

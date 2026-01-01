@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTX | CHAMPIONSHIP TRADING</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white selection:bg-red-600 selection:text-white">
+
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur border-b border-white/10">
+        <div class="max-w-[1400px] mx-auto px-6 h-24 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group cursor-pointer decoration-0">
+                <div class="h-10 w-2 bg-red-600 skew-x-[-15deg] group-hover:bg-white transition"></div>
+                <h1 class="text-4xl font-heading font-bold italic tracking-wide text-white">CTX<span class="text-red-600 group-hover:text-white transition">.PRO</span></h1>
+            </a>
+
+            <div class="hidden md:flex gap-10 text-sm font-bold uppercase tracking-widest text-gray-400">
+                <button onclick="checkAuth()" class="hover:text-white hover:underline decoration-red-600 underline-offset-4 transition">Market</button>
+                <button onclick="checkAuth()" class="hover:text-white hover:underline decoration-red-600 underline-offset-4 transition">Stats</button>
+                <button onclick="checkAuth()" class="hover:text-white hover:underline decoration-red-600 underline-offset-4 transition">League</button>
+            </div>
+
+            <div class="flex gap-6 items-center">
+                <a href="login.html" class="font-heading text-xl hover:text-red-600 transition text-white">LOGIN</a>
+                <a href="signup.html" class="btn-tournament"><span>JOIN NOW</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 relative overflow-hidden">
+        <div class="max-w-[1400px] mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            
+            <div class="relative z-10 animate-slide">
+                <div class="flex gap-2 mb-6">
+                    <div class="graphic-cross red"></div>
+                    <div class="graphic-cross"></div>
+                </div>
+
+                <h1 class="text-[80px] lg:text-[120px] leading-[0.8] font-bold mb-6">
+                    BASKETBALL<br>
+                    <span class="text-outline">TRADING</span><br>
+                    LEAGUE
+                </h1>
+
+                <p class="text-gray-400 text-lg max-w-md border-l-4 border-red-600 pl-6 mb-10">
+                    The ultimate financial exchange for sports assets. 
+                    Manage a portfolio of NBA athletes driven by real-time performance data.
+                </p>
+
+                <div class="flex gap-6 items-center">
+                    <button onclick="checkAuth()" class="btn-tournament"><span>START TRADING</span></button>
+                    <span class="font-heading text-xl text-gray-500">/// SEASON 2026</span>
+                </div>
+            </div>
+
+            <div class="relative h-[600px] flex items-center justify-center">
+                <div class="absolute w-[120%] h-[100%] bg-red-600/10 skew-x-[-15deg] z-0"></div>
+                
+                <img src="assets/lebron.png" 
+                     class="relative z-10 w-[85%] h-auto object-cover border-4 border-black shadow-[20px_20px_0px_rgba(255,0,60,0.5)] skew-x-[-2deg] grayscale hover:grayscale-0 transition duration-500">
+                
+                <div class="absolute bottom-10 left-0 bg-black border border-white/20 p-6 z-20 max-w-xs shadow-2xl">
+                    <h3 class="text-2xl font-heading text-white">TOP GAINER</h3>
+                    <div class="w-full h-1 bg-red-600 my-2"></div>
+                    <p class="text-4xl font-heading text-green">+14.5%</p>
+                    <p class="text-xs text-gray-500 uppercase">LeBron James</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        function checkAuth() {
+            const user = localStorage.getItem('ctx_user');
+            if (user) {
+                window.location.href = 'dashboard.html';
+            } else {
+                alert("ACCESS DENIED: Please Login to access the Terminal.");
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CTX | ROSTER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="flex h-screen overflow-hidden bg-black text-white">
+
+    <aside class="w-72 bg-[#0a0a0a] border-r border-[#222] flex flex-col relative z-20">
+        <a href="index.html" class="h-24 flex items-center px-8 border-b border-[#222] group cursor-pointer hover:bg-[#111] transition decoration-0">
+            <div class="h-8 w-2 bg-red-600 mr-3 skew-x-[-15deg] group-hover:bg-white transition"></div>
+            <h1 class="text-4xl font-heading italic text-white">CTX<span class="text-red-600 group-hover:text-white transition">.PRO</span></h1>
+        </a>
+        <nav class="flex-1 py-8 px-4 space-y-3">
+            <a href="dashboard.html" class="flex items-center gap-4 p-4 text-gray-500 hover:text-white font-heading text-2xl tracking-wide transition skew-x-[-5deg] hover:bg-[#151515]"><i class="ph-bold ph-chart-bar"></i> MARKET</a>
+            <a href="portfolio.html" class="flex items-center gap-4 p-4 bg-red-600 text-white font-heading text-2xl tracking-wide transition shadow-[5px_5px_0px_rgba(255,255,255,0.1)] skew-x-[-5deg]"><i class="ph-bold ph-briefcase"></i> ROSTER</a>
+            <a href="news.html" class="flex items-center gap-4 p-4 text-gray-500 hover:text-white font-heading text-2xl tracking-wide transition skew-x-[-5deg] hover:bg-[#151515]"><i class="ph-bold ph-newspaper"></i> INTEL</a>
+        </nav>
+        <div class="p-6 border-t border-[#222] bg-[#0f0f0f]"><span class="text-[10px] text-gray-500 uppercase font-bold">Funds</span><br><span id="wallet-balance" class="text-3xl font-heading text-red-600">$0.00</span></div>
+    </aside>
+
+    <main class="flex-1 flex flex-col bg-[#111] overflow-hidden p-10">
+        <div class="flex justify-between items-end mb-8 border-b border-[#222] pb-6">
+            <h1 class="text-6xl font-heading">ACTIVE <span class="text-outline">ROSTER</span></h1>
+            <div class="text-right">
+                <p class="text-xs font-bold text-gray-500 uppercase tracking-widest">Total Net Worth</p>
+                <p id="net-worth" class="text-5xl font-heading text-white">$0.00</p>
+            </div>
+        </div>
+
+        <div class="overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-[#0f0f0f] text-gray-500 font-bold text-xs uppercase tracking-widest border-b border-red-600">
+                    <tr>
+                        <th class="p-6">Asset Name</th>
+                        <th class="p-6">Shares</th>
+                        <th class="p-6">Current Price</th>
+                        <th class="p-6">Total Value</th>
+                        <th class="p-6 text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="portfolio-table" class="divide-y divide-gray-800 text-xl font-heading tracking-wide">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/portfolio.js"></script>
+</body>
+</html>

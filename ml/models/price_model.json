@@ -1,0 +1,10 @@
+{
+    "model_name": "CTX_Legacy_v1",
+    "trained_date": "2025-01-01",
+    "coefficients": {
+        "pts": 1.0,
+        "ast": 1.5,
+        "reb": 1.2,
+        "tov": -1.0
+    }
+}
